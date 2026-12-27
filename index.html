@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Love Seance</title>
+  <style>
+    body { font-family: Georgia, serif; text-align: center; padding: 30px; background: #0d0d1a; color: #e8dcc3; }
+    h1 { letter-spacing: 3px; }
+    .sub { color: #9a8fb5; font-style: italic; margin-bottom: 25px; }
+    input { padding: 12px; margin: 8px; width: 80%; max-width: 300px; border-radius: 10px; border: 1px solid #6b5b95; background: #1a1a2e; color: white; font-size: 16px; text-align: center; }
+    button { padding: 12px 25px; background: #6b5b95; color: white; border: none; border-radius: 10px; font-size: 16px; letter-spacing: 1px; }
+    #result { margin-top: 25px; font-size: 22px; font-weight: bold; }
+    #quote { margin-top: 15px; font-size: 17px; font-style: italic; color: #c9b8e8; }
+  </style>
+</head>
+<body>
+  <h1>🕯️ THE LOVE SEANCE 🕯️</h1>
+  <div class="sub">Gather round... the spirits go reveal una fate.</div>
+
+  <input id="name1" placeholder="First soul"><br>
+  <input id="name2" placeholder="Second soul"><br>
+  <button onclick="checkLove()">Begin the Seance</button>
+
+  <div id="result"></div>
+  <div id="quote"></div>
+
+  <script>
+    function complicatedScore(n1, n2) {
+      let s = (n1 + "❤️" + n2).toLowerCase().replace(/\s/g, "");
+      let hash = 5381;
+      for (let i = 0; i < s.length; i++) {
+        let c = s.charCodeAt(i);
+        hash = ((hash << 5) + hash) ^ c;
+        hash = (hash * 31 + c * (i + 13)) % 1000003;
+        hash ^= hash >> 7;
+      }
+      let vowels = (s.match(/[aeiou]/g) || []).length;
+      return Math.abs(hash + vowels * 17 + s.length * 29) % 101;
+    }
+
+    function checkLove() {
+      let n1 = document.getElementById("name1").value.trim();
+      let n2 = document.getElementById("name2").value.trim();
+      if (!n1 || !n2) {
+        document.getElementById("result").innerHTML = "The spirits need two names 😅";
+        document.getElementById("quote").innerHTML = "";
+        return;
+      }
+
+      let special = ["alimi", "alim", "abdulalim"];
+      let isSpecial = special.includes(n1.toLowerCase()) || special.includes(n2.toLowerCase());
+      let score = isSpecial ? 100 : complicatedScore(n1, n2);
+
+      let msg = "", quote = "";
+      if (score === 100) {
+        msg = "The spirits don speak: PERFECT MATCH 🔥";
+        quote = "\"Some connections no need explanation, dem just feel right from the start.\"";
+      } else if (score >= 80) {
+        msg = "Strong spiritual bond 🔥";
+        quote = "\"Love na when two hearts dey beat for same rhythm.\"";
+      } else if (score >= 60) {
+        msg = "The spirits dey smile 🌱";
+        quote = "\"Small small, na so big love dey start.\"";
+      } else if (score >= 40) {
+        msg = "The spirits never sure yet 😅";
+        quote = "\"Every story get beginning, this fit be una own.\"";
+      } else if (score >= 20) {
+        msg = "Friendship spirit strong pass";
+        quote = "\"Good friendship na still better connection.\"";
+      } else {
+        msg = "The spirits say: RUN 😂";
+        quote = "\"No be every heart suppose join.\"";
+      }
+
+      document.getElementById("result").innerHTML =
+        n1 + " + " + n2 + " = " + score + "%<br>" + msg;
+      document.getElementById("quote").innerHTML = quote;
+    }
+  </script>
+</body>
+</html>
